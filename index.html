@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Feriel ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        overflow: hidden;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+    }
+
+    /* Top Left Love Text */
+    .corner-love {
+        position: fixed;
+        top: 15px;
+        left: 20px;
+        font-size: 20px;
+        font-weight: bold;
+        color: white;
+        text-shadow: 0 0 10px rgba(255,255,255,0.8);
+        animation: glow 2s infinite alternate;
+        z-index: 1000;
+    }
+
+    @keyframes glow {
+        from { opacity: 0.8; }
+        to { opacity: 1; text-shadow: 0 0 20px white; }
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 20px;
+        border: none;
+        border-radius: 30px;
+        background: white;
+        color: #ff4b6e;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ffe6ec;
+        transform: scale(1.1);
+    }
+
+    .message {
+        background: rgba(255,255,255,0.2);
+        padding: 40px;
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        animation: fadeIn 2s ease forwards;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    ul {
+        list-style: none;
+        padding: 0;
+        font-size: 18px;
+    }
+
+    li {
+        margin: 6px 0;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: translateY(20px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    /* Floating Hearts */
+    .heart {
+        position: absolute;
+        bottom: -20px;
+        font-size: 20px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+        from {transform: translateY(0) scale(1);}
+        to {transform: translateY(-100vh) scale(1.5);}
+    }
+</style>
+</head>
+
+<body>
+
+<div class="corner-love">I love u Feriel ❤️</div>
+
+<button id="revealBtn">Click Here ❤️</button>
+
+<div class="message hidden" id="loveMessage">
+    <h1>❤️ I Love You Around the World ❤️</h1>
+    <ul>
+        <li>English: I love you</li>
+        <li>French: Je t’aime</li>
+        <li>Spanish: Te amo</li>
+        <li>Italian: Ti amo</li>
+        <li>German: Ich liebe dich</li>
+        <li>Arabic: أحبك</li>
+        <li>Tunisian Dialect: نحبك</li>
+        <li>Japanese: 愛してる</li>
+        <li>Chinese: 我爱你</li>
+        <li>Korean: 사랑해</li>
+        <li>Portuguese: Eu te amo</li>
+        <li>Russian: Я тебя люблю</li>
+        <li>Turkish: Seni seviyorum</li>
+        <li>Greek: Σ’ αγαπώ</li>
+        <li>Hindi: मैं तुमसे प्यार करता हूँ</li>
+        <li>Urdu: میں تم سے محبت کرتا ہوں</li>
+        <li>Bengali: আমি তোমাকে ভালোবাসি</li>
+        <li>Persian: دوستت دارم</li>
+        <li>Swahili: Nakupenda</li>
+        <li>Dutch: Ik hou van jou</li>
+        <li>Polish: Kocham cię</li>
+        <li>Romanian: Te iubesc</li>
+        <li>Hungarian: Szeretlek</li>
+        <li>Swedish: Jag älskar dig</li>
+        <li>Norwegian: Jeg elsker deg</li>
+        <li>Danish: Jeg elsker dig</li>
+        <li>Finnish: Rakastan sinua</li>
+        <li>Czech: Miluji tě</li>
+        <li>Slovak: Ľúbim ťa</li>
+        <li>Hebrew: אני אוהב אותך</li>
+        <li>Thai: ฉันรักคุณ</li>
+        <li>Vietnamese: Anh yêu em</li>
+        <li>Indonesian: Aku cinta kamu</li>
+        <li>Filipino: Mahal kita</li>
+        <li>Malay: Saya cintakan awak</li>
+        <li>Zulu: Ngiyakuthanda</li>
+        <li>Albanian: Të dua</li>
+        <li>Serbian: Волим те</li>
+        <li>Croatian: Volim te</li>
+        <li>Armenian: Ես քեզ սիրում եմ</li>
+        <li>Georgian: მიყვარხარ</li>
+    </ul>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="your-music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+    const btn = document.getElementById("revealBtn");
+    const message = document.getElementById("loveMessage");
+    const music = document.getElementById("bgMusic");
+
+    btn.addEventListener("click", () => {
+        btn.style.display = "none";
+        message.classList.remove("hidden");
+        music.play();
+    });
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 15 + "px";
+        heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+
+    setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
